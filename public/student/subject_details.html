@@ -101,7 +101,7 @@ body::before {
 <div class="sidebar" id="sidebar-menu">
     <div class="sidebar-header">
         <img src="/admin/logo.png" class="sidebar-logo" alt="CRR Logo">
-        <h4>CRR INFORMTECH</h4>
+        <h4>ACADEMIC SUPPORT SYSTEM</h4>
         <small id="sidebar-sec-badge">STUDENT PORTAL</small>
     </div>
 
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('sidebar-sec-badge').textContent = `Year ${year} - Section ${section}`;
     document.getElementById('subject-title-header').textContent = `${subject} (${isLab ? 'Lab' : 'Theory'})`;
-    document.getElementById('section-meta-text').textContent = `Year ${year} (${section}) — Department of IT (Student View)`;
+    document.getElementById('section-meta-text').textContent = `Year ${year} (${section}) — ACADEMIC SUPPORT SYSTEM (Student View)`;
     
     const badgeEl = document.getElementById('sub-type-badge');
     badgeEl.className = `badge-type ${isLab ? 'badge-lab' : 'badge-theory'} mb-2 d-inline-block`;
@@ -241,7 +241,7 @@ async function loadClassWorks() {
         container.innerHTML = data.data.map(w => `
             <div class="resource-item-row">
                 <div><h6 class="fw-bold mb-1">${w.title}</h6><p class="small mb-0">${w.description || 'Lecture notes material'}</p></div>
-                ${w.work_file ? `<a href="/${w.work_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                ${w.work_file ? `<a href="/${w.work_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> No class works uploaded for this subject yet.</div>`;
@@ -259,7 +259,7 @@ async function loadAssignments() {
                     <small class="text-warning fw-bold d-block mb-1"><i class="fa-regular fa-clock me-1"></i> Due Date: ${a.due_date ? new Date(a.due_date).toLocaleDateString() : 'N/A'}</small>
                     <p class="small mb-0">${a.description || 'Assignment questions'}</p>
                 </div>
-                ${a.assignment_file ? `<a href="/${a.assignment_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                ${a.assignment_file ? `<a href="/${a.assignment_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> No assignments posted for this subject yet.</div>`;
@@ -273,7 +273,7 @@ async function loadMidMarks() {
         container.innerHTML = data.data.map(m => `
             <div class="resource-item-row">
                 <div><h6 class="fw-bold mb-0">${m.title}</h6></div>
-                ${m.sheet_file ? `<a href="/${m.sheet_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-file-pdf me-1"></i> View Marks Sheet</a>` : ''}
+                ${m.sheet_file ? `<a href="/${m.sheet_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-file-pdf me-1"></i> View Marks Sheet</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> Mid marks sheets not published yet.</div>`;
@@ -287,7 +287,7 @@ async function loadImpQuestions() {
         container.innerHTML = data.data.map(q => `
             <div class="resource-item-row">
                 <div><span class="badge bg-danger text-white mb-1">Unit ${q.unit_number || 'General'}</span><h6 class="fw-bold mb-1">${q.title}</h6><p class="small mb-0">${q.description || ''}</p></div>
-                ${q.question_file ? `<a href="/${q.question_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                ${q.question_file ? `<a href="/${q.question_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> No important question banks uploaded yet.</div>`;
@@ -301,7 +301,7 @@ async function loadObservations() {
         container.innerHTML = data.data.map(o => `
             <div class="resource-item-row">
                 <div><span class="badge bg-warning text-dark mb-1">Exp #${o.experiment_no || '1'}</span><h6 class="fw-bold mb-1">${o.title}</h6><p class="small mb-0">${o.description || ''}</p></div>
-                ${o.obs_file ? `<a href="/${o.obs_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download Code/Sheet</a>` : ''}
+                ${o.obs_file ? `<a href="/${o.obs_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-download me-1"></i> Download Code/Sheet</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> No lab observations uploaded for this lab yet.</div>`;
@@ -315,7 +315,7 @@ async function loadRecords() {
         container.innerHTML = data.data.map(r => `
             <div class="resource-item-row">
                 <div><span class="badge bg-danger text-white mb-1">Exp #${r.experiment_no || '1'}</span><h6 class="fw-bold mb-0">${r.title}</h6></div>
-                ${r.record_file ? `<a href="/${r.record_file}" target="_blank" class="btn-glass-btn"><i class="fa-solid fa-file-pdf me-1"></i> View Record PDF</a>` : ''}
+                ${r.record_file ? `<a href="/${r.record_file}" download target="_blank" class="btn-glass-btn"><i class="fa-solid fa-file-pdf me-1"></i> View Record PDF</a>` : ''}
             </div>
         `).join('');
     } else container.innerHTML = `<div class="p-3 text-white-50 rounded-3 small"><i class="fa-solid fa-info-circle me-1"></i> No lab record PDFs uploaded yet.</div>`;

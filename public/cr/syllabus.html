@@ -114,7 +114,7 @@ body::before {
 <div class="sidebar" id="sidebar-menu">
     <div class="sidebar-header">
         <img src="/admin/logo.png" class="sidebar-logo" alt="CRR Logo">
-        <h4>CRR INFORMTECH</h4>
+        <h4>ACADEMIC SUPPORT SYSTEM</h4>
         <small>CLASS REPRESENTATIVE</small>
     </div>
     <a href="/cr/dashboard.html"><i class="fa-solid fa-house"></i> Dashboard Overview</a>
@@ -292,7 +292,7 @@ async function loadSyllabusData() {
                     <h5 class="fw-bold text-white mb-1">${item.title}</h5>
                     <p class="text-white-50 small mb-2">${item.description || 'Syllabus details'}</p>
                     <div class="d-flex gap-2 flex-wrap">
-                        ${item.file_path ? `<a href="/${item.file_path}" target="_blank" class="btn btn-sm btn-glass-white"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                        ${item.file_path ? `<a href="/${item.file_path}" download target="_blank" class="btn btn-sm btn-glass-white"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
                         ${item.drive_link ? `<a href="${item.drive_link}" target="_blank" class="btn btn-sm btn-glass-white"><i class="fa-solid fa-link me-1"></i> Drive Link</a>` : ''}
                     </div>
                 </div>

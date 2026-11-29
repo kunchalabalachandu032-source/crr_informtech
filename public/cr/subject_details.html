@@ -103,7 +103,7 @@ body::before {
 <div class="sidebar" id="sidebar-menu">
     <div class="sidebar-header">
         <img src="/admin/logo.png" class="sidebar-logo" alt="CRR Logo">
-        <h4>CRR INFORMTECH</h4>
+        <h4>ACADEMIC SUPPORT SYSTEM</h4>
         <small id="sidebar-sec-badge">CR PORTAL</small>
     </div>
 
@@ -262,7 +262,7 @@ async function loadClassWorks() {
             <div class="resource-item-row">
                 <div><h6 class="fw-bold mb-1">${w.title}</h6><p class="small mb-0 text-white-50">${w.description || 'Lecture notes material'}</p></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${w.work_file ? `<a href="/${w.work_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                    ${w.work_file ? `<a href="/${w.work_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('class-works', ${w.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>
@@ -279,7 +279,7 @@ async function loadAssignments() {
             <div class="resource-item-row">
                 <div><h6 class="fw-bold mb-1">${a.title}</h6><small class="text-warning d-block">Due: ${a.due_date ? new Date(a.due_date).toLocaleDateString() : 'N/A'}</small></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${a.assignment_file ? `<a href="/${a.assignment_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                    ${a.assignment_file ? `<a href="/${a.assignment_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('assignments', ${a.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>
@@ -296,7 +296,7 @@ async function loadMidMarks() {
             <div class="resource-item-row">
                 <div><h6 class="fw-bold mb-0">${m.title}</h6></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${m.sheet_file ? `<a href="/${m.sheet_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-file-pdf me-1"></i> View Sheet</a>` : ''}
+                    ${m.sheet_file ? `<a href="/${m.sheet_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-file-pdf me-1"></i> View Sheet</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('mid-marks', ${m.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>
@@ -313,7 +313,7 @@ async function loadImpQuestions() {
             <div class="resource-item-row">
                 <div><span class="badge bg-danger text-white mb-1">Unit ${q.unit_number || 'General'}</span><h6 class="fw-bold mb-0">${q.title}</h6></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${q.question_file ? `<a href="/${q.question_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                    ${q.question_file ? `<a href="/${q.question_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('important-questions', ${q.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>
@@ -330,7 +330,7 @@ async function loadObservations() {
             <div class="resource-item-row">
                 <div><span class="badge bg-warning text-dark mb-1">Exp #${o.experiment_no || '1'}</span><h6 class="fw-bold mb-0">${o.title}</h6></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${o.obs_file ? `<a href="/${o.obs_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
+                    ${o.obs_file ? `<a href="/${o.obs_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-download me-1"></i> Download File</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('lab-observations', ${o.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>
@@ -347,7 +347,7 @@ async function loadRecords() {
             <div class="resource-item-row">
                 <div><span class="badge bg-danger text-white mb-1">Exp #${r.experiment_no || '1'}</span><h6 class="fw-bold mb-0">${r.title}</h6></div>
                 <div class="d-flex gap-2 align-items-center">
-                    ${r.record_file ? `<a href="/${r.record_file}" target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-file-pdf me-1"></i> View Record PDF</a>` : ''}
+                    ${r.record_file ? `<a href="/${r.record_file}" download target="_blank" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-file-pdf me-1"></i> View Record PDF</a>` : ''}
                     <button class="btn-delete-item" onclick="deleteResource('lab-records', ${r.id})"><i class="fa-solid fa-trash"></i> Delete</button>
                 </div>
             </div>

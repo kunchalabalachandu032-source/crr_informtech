@@ -21,7 +21,7 @@ body { background: #eef2f9; min-height: 100vh; }
 <div class="sidebar">
     <div class="text-center px-3 pb-3 border-bottom border-light border-opacity-10 mb-3">
         <img src="/admin/logo.png" style="width:50px;" alt="Logo">
-        <h5 class="fw-bold text-white mb-0 mt-2">CRR INFORMTECH</h5>
+        <h5 class="fw-bold text-white mb-0 mt-2">ACADEMIC SUPPORT SYSTEM</h5>
         <small class="text-white-50">SYLLABUS PORTAL</small>
     </div>
     <a href="#" id="back-dashboard-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
@@ -95,7 +95,7 @@ async function loadSyllabus(subName, el) {
                         <p class="text-muted small mb-0">${item.description || ''}</p>
                     </div>
                     <div class="d-flex gap-2">
-                        ${item.file_path ? `<a href="/${item.file_path}" target="_blank" class="btn btn-sm btn-outline-primary fw-bold"><i class="fa-solid fa-download me-1"></i> File</a>` : ''}
+                        ${item.file_path ? `<a href="/${item.file_path}" download target="_blank" class="btn btn-sm btn-outline-primary fw-bold"><i class="fa-solid fa-download me-1"></i> File</a>` : ''}
                         ${item.drive_link ? `<a href="${item.drive_link}" target="_blank" class="btn btn-sm btn-outline-success fw-bold"><i class="fa-solid fa-link me-1"></i> Drive Link</a>` : ''}
                     </div>
                 </div>
