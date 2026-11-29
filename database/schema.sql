@@ -6,6 +6,17 @@
 CREATE DATABASE IF NOT EXISTS `crrinformtech`;
 USE `crrinformtech`;
 
+-- 0. ADMINS TABLE
+CREATE TABLE IF NOT EXISTS `admins` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `username` VARCHAR(100) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `admins` (`username`, `password`) VALUES ('kunchalabalachandu032@gmail.com', 'chandu@2213')
+ON DUPLICATE KEY UPDATE `password`='chandu@2213';
+
 -- 1. CR ACCOUNTS TABLE
 CREATE TABLE IF NOT EXISTS `cr_accounts` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,

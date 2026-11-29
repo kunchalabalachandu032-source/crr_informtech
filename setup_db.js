@@ -24,17 +24,20 @@ require('dotenv').config();
     await connection.query(`
       CREATE TABLE IF NOT EXISTS admins (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        username VARCHAR(50) NOT NULL,
+        username VARCHAR(100) NOT NULL,
         password VARCHAR(255) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
 
-    // Default admin account create chestundi
-    const [adminRows] = await connection.query("SELECT * FROM admins WHERE username = 'admin'");
+    // Default admin account create/update chestundi
+    const [adminRows] = await connection.query("SELECT * FROM admins WHERE username = 'kunchalabalachandu032@gmail.com' OR username = 'admin'");
     if (adminRows.length === 0) {
-      await connection.query("INSERT INTO admins (username, password) VALUES ('admin', 'admin123')");
-      console.log("Admin account created: username: admin / password: admin123");
+      await connection.query("INSERT INTO admins (username, password) VALUES ('kunchalabalachandu032@gmail.com', 'chandu@2213')");
+      console.log("Admin account created: username: kunchalabalachandu032@gmail.com / password: chandu@2213");
+    } else {
+      await connection.query("UPDATE admins SET username = 'kunchalabalachandu032@gmail.com', password = 'chandu@2213' WHERE id = ?", [adminRows[0].id]);
+      console.log("Admin account updated: username: kunchalabalachandu032@gmail.com / password: chandu@2213");
     }
 
     // Faculty table

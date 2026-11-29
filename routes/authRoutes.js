@@ -39,10 +39,11 @@ router.post('/admin/login', async (req, res) => {
         }
 
         // 3rd Fallback Check
-        if ((inputUser.toLowerCase() === 'admin' || inputUser === 'kunchalabalachandu032') && password === 'chandu@2213') {
+        const validAdminUsers = ['kunchalabalachandu032@gmail.com', 'kunchalabalachandu032', 'admin'];
+        if (validAdminUsers.includes(inputUser.toLowerCase()) && password === 'chandu@2213') {
             req.session.admin_logged_in = true;
             req.session.role = 'admin';
-            req.session.username = inputUser;
+            req.session.username = 'kunchalabalachandu032@gmail.com';
             return res.json({ success: true, message: 'Admin login successful!' });
         }
 
